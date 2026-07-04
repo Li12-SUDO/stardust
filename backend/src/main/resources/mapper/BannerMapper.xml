@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stardust.mapping.BannerMapper">
+
+    <resultMap id="bannerResultMap" type="com.stardust.entity.Banner">
+        <id property="id" column="id"/>
+        <result property="image" column="image"/>
+        <result property="title" column="title"/>
+        <result property="subtitle" column="subtitle"/>
+        <result property="link" column="link"/>
+        <result property="sort" column="sort"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="bannerResultMap">
+        SELECT id, image, title, subtitle, link, sort, created_at
+        FROM banner
+        ORDER BY sort, id
+    </select>
+
+</mapper>

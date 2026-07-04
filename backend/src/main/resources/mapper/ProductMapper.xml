@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stardust.mapping.ProductMapper">
+
+    <resultMap id="productResultMap" type="com.stardust.entity.Product">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="brand" column="brand"/>
+        <result property="price" column="price"/>
+        <result property="originalPrice" column="original_price"/>
+        <result property="images" column="images"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="shipping" column="shipping"/>
+        <result property="stock" column="stock"/>
+        <result property="description" column="description"/>
+        <result property="tags" column="tags"/>
+        <result property="isHot" column="is_hot"/>
+        <result property="isNew" column="is_new"/>
+    </resultMap>
+
+    <sql id="productColumns">
+        id, name, brand, price, original_price, images, category_id,
+        shipping, stock, description, tags, is_hot, is_new
+    </sql>
+
+    <select id="findAll" resultMap="productResultMap">
+        SELECT <include refid="productColumns"/>
+        FROM product
+        ORDER BY id
+    </select>
+
+    <select id="findByCategoryCode" resultMap="productResultMap">
+        SELECT <include refid="productColumns"/>
+        FROM product
+        WHERE category_id = (SELECT c.id FROM category c WHERE c.code = #{categoryCode})
+        ORDER BY id
+    </select>
+
+    <select id="findNew" resultMap="productResultMap">
+        SELECT <include refid="productColumns"/>
+        FROM product
+        WHERE is_new = 1
+        ORDER BY id
+    </select>
+
+    <select id="findHot" resultMap="productResultMap">
+        SELECT <include refid="productColumns"/>
+        FROM product
+        WHERE is_hot = 1
+        ORDER BY id
+    </select>
+
+    <select id="findById" resultMap="productResultMap">
+        SELECT <include refid="productColumns"/>
+        FROM product
+        WHERE id = #{id}
+    </select>
+
+    <select id="search" resultMap="productResultMap">
+        SELECT <include refid="productColumns"/>
+        FROM product
+        WHERE name LIKE CONCAT('%', #{keyword}, '%')
+           OR brand LIKE CONCAT('%', #{keyword}, '%')
+           OR tags LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY id
+    </select>
+
+</mapper>

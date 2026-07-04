@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stardust.mapping.ReviewMapper">
+
+    <resultMap id="reviewResultMap" type="com.stardust.entity.Review">
+        <id property="id" column="id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="rating" column="rating"/>
+        <result property="content" column="content"/>
+        <result property="anonymous" column="anonymous"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.stardust.entity.Review" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO review (order_id, product_id, user_id, rating, content, anonymous, created_at)
+        VALUES (#{orderId}, #{productId}, #{userId}, #{rating}, #{content}, #{anonymous}, #{createdAt})
+    </insert>
+
+    <select id="findByProductId" resultMap="reviewResultMap">
+        SELECT id, order_id, product_id, user_id, rating, content, anonymous, created_at
+        FROM review
+        WHERE product_id = #{productId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findByOrderId" resultMap="reviewResultMap">
+        SELECT id, order_id, product_id, user_id, rating, content, anonymous, created_at
+        FROM review
+        WHERE order_id = #{orderId}
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

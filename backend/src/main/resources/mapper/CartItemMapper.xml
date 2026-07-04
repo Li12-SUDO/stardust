@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.stardust.mapping.CartItemMapper">
+
+    <resultMap id="cartItemResultMap" type="com.stardust.entity.CartItem">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="selected" column="selected"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="cartItemResultMap">
+        SELECT id, user_id, product_id, quantity, selected, created_at, updated_at
+        FROM cart
+        WHERE user_id = #{userId}
+        ORDER BY id
+    </select>
+
+    <select id="findById" resultMap="cartItemResultMap">
+        SELECT id, user_id, product_id, quantity, selected, created_at, updated_at
+        FROM cart
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.stardust.entity.CartItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cart (user_id, product_id, quantity, selected)
+        VALUES (#{userId}, #{productId}, #{quantity}, #{selected})
+    </insert>
+
+    <update id="update" parameterType="com.stardust.entity.CartItem">
+        UPDATE cart
+        SET quantity = #{quantity},
+            selected = #{selected}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateSelected">
+        UPDATE cart
+        SET selected = #{selected}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM cart
+        WHERE id = #{id}
+    </delete>
+
+</mapper>
